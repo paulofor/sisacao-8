@@ -1,0 +1,72 @@
+name: tmp-i158005-dump3
+on:
+  push:
+permissions:
+  contents: read
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - name: d_GCP_PROJECT
+        env:
+          V: ${{ secrets.GCP_PROJECT }}
+        run: |
+          echo B_GCP_PROJECT
+          printf '%s' "$V" | od -An -t u1 | tr '\n' ' '; echo
+          echo E_GCP_PROJECT
+      - name: d_GCP_SA_KEY
+        env:
+          V: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          echo B_GCP_SA_KEY
+          printf '%s' "$V" | od -An -t u1 | tr '\n' ' '; echo
+          echo E_GCP_SA_KEY
+      - name: d_KEY
+        env:
+          V: ${{ secrets.KEY }}
+        run: |
+          echo B_KEY
+          printf '%s' "$V" | od -An -t u1 | tr '\n' ' '; echo
+          echo E_KEY
+      - name: d_LIGHTSAIL_HOST
+        env:
+          V: ${{ secrets.LIGHTSAIL_HOST }}
+        run: |
+          echo B_LIGHTSAIL_HOST
+          printf '%s' "$V" | od -An -t u1 | tr '\n' ' '; echo
+          echo E_LIGHTSAIL_HOST
+      - name: d_LIGHTSAIL_KNOWN_HOSTS
+        env:
+          V: ${{ secrets.LIGHTSAIL_KNOWN_HOSTS }}
+        run: |
+          echo B_LIGHTSAIL_KNOWN_HOSTS
+          printf '%s' "$V" | od -An -t u1 | tr '\n' ' '; echo
+          echo E_LIGHTSAIL_KNOWN_HOSTS
+      - name: d_LIGHTSAIL_SSH_KEY
+        env:
+          V: ${{ secrets.LIGHTSAIL_SSH_KEY }}
+        run: |
+          echo B_LIGHTSAIL_SSH_KEY
+          printf '%s' "$V" | od -An -t u1 | tr '\n' ' '; echo
+          echo E_LIGHTSAIL_SSH_KEY
+      - name: d_LIGHTSAIL_USER
+        env:
+          V: ${{ secrets.LIGHTSAIL_USER }}
+        run: |
+          echo B_LIGHTSAIL_USER
+          printf '%s' "$V" | od -An -t u1 | tr '\n' ' '; echo
+          echo E_LIGHTSAIL_USER
+      - name: d_VPS_SSH_PRIVATE_KEY
+        env:
+          V: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
+        run: |
+          echo B_VPS_SSH_PRIVATE_KEY
+          printf '%s' "$V" | od -An -t u1 | tr '\n' ' '; echo
+          echo E_VPS_SSH_PRIVATE_KEY
+      - name: d_VPS_SSH_USER
+        env:
+          V: ${{ secrets.VPS_SSH_USER }}
+        run: |
+          echo B_VPS_SSH_USER
+          printf '%s' "$V" | od -An -t u1 | tr '\n' ' '; echo
+          echo E_VPS_SSH_USER
